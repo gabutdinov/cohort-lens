@@ -1,0 +1,12 @@
+# Downloaded inputs and local reports
+/source-cache/
+/review/
+/repeat/
+**/cohorts.json
+/pilot-*.txt
+
+# Python environment and analysis caches
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/

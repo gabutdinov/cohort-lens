@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Cohort Lens · Server configuration evidence</title>
+<style>
+:root{--ink:#142c30;--mute:#526767;--line:#d6dfda;--mint:#a1f0c8;--green:#09634c;--yellow:#f8c36b;--paper:#f3f5f0}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:15px/1.5 system-ui,sans-serif;color:var(--ink)}
+main,header,footer{width:min(1180px,94%);margin:auto}header,nav,.flex,.brand,.line,.pills,.spread{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.spread,header,.line{justify-content:space-between}
+header{padding:24px 0}.brand{font-size:20px;letter-spacing:-.7px;font-weight:800}.logo{display:grid;grid-template-columns:repeat(2,12px);gap:3px;transform:rotate(-10deg)}.logo i{background:var(--green);border-radius:3px;height:12px}.logo i:nth-child(3){background:#e69c38}
+a{color:var(--green);text-underline-offset:3px}a:hover{color:#90460a}button,select,input{font:inherit;color:inherit;cursor:pointer;max-width:100%}input{cursor:text}button,select,input,summary{border-radius:9px}button{background:white;border:1px solid var(--line);padding:8px 13px}button:hover{border-color:var(--green)}:focus-visible{outline:3px solid #cd8011;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.15;letter-spacing:-.035em}h1{font-size:clamp(31px,3.5vw,51px);max-width:560px}h2{font-size:clamp(23px,2.5vw,32px)}h3{font-size:21px}small,.small{font-size:13px;color:var(--mute)}.mono,.eyebrow,code{font:12px/1.45 ui-monospace,monospace;letter-spacing:.04em}.eyebrow{font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.hero{background:#102d30;color:white;border-radius:22px;padding:clamp(20px,3.5vw,44px);display:grid;grid-template-columns:1.13fr 1fr;gap:36px;align-items:center}.hero .eyebrow{color:var(--mint);margin-bottom:19px}.hero p{color:#d2e3de;max-width:540px;font-size:16px;margin-top:16px}.hero small{color:#bed4ce}.hero h1 strong{color:var(--mint)}.scope{color:#d5e2de;margin-top:22px;border-top:1px solid #416063;padding-top:15px;font-size:13px}.bars{display:grid;gap:12px}.line{font-size:14px;padding-bottom:5px}.line b{font-variant-numeric:tabular-nums;color:var(--mint)}.rail{height:9px;background:#355155;border-radius:3px;overflow:hidden}.rail i{display:block;height:100%;background:var(--mint)}.parallel{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:10px 0;border-top:1px dashed #527075;border-bottom:1px dashed #527075}.parallel i{background:var(--yellow)}.parallel b{color:var(--yellow)}.bars small{font-size:12px}
+section{margin:30px 0}.intro{margin:16px 0;color:var(--mute);max-width:880px}.stories{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.story{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:20px;gap:9px;border-radius:16px;background:#e0f1e8;border:1px solid #c4dfd1}.story:first-child{background:#fff0d3;border-color:#efd9b4}.story:hover{border-color:var(--ink)}.story span{font-weight:700;font-size:14px;margin-top:auto}.story p{font-size:14px}.pills{gap:6px;margin-top:18px}.pills button{font-size:13px}.pills button[aria-pressed=true]{background:var(--ink);color:white}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:14px}.search{display:grid;gap:12px;grid-template-columns:1fr 1.8fr;padding:17px 22px;border-bottom:1px solid var(--line)}.search>*{min-width:0}
+label,.label{font-size:13px;font-weight:650;color:var(--mute);display:block}input,select{display:block;background:white;width:100%;border:1px solid #bbc9c4;padding:11px 9px;font-size:15px;margin:5px 0 0;font-weight:450;color:var(--ink);text-overflow:ellipsis}
+#detail{padding:22px;overflow-wrap:anywhere}.tag{display:inline-block;padding:4px 9px;font-size:12px;color:#7a440e;background:#fff0d3;border-radius:6px;font-weight:650}.tag.ok{background:#d6f5e5;color:var(--green)}
+.sub{font-size:14px;color:var(--mute);margin:7px 0 14px}.grid{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:13px;overflow:hidden;margin:14px 0}.metric{padding:10px 14px;background:#f6f8f5;border-right:1px solid var(--line)}.metric:last-child{background:#dff5e9;border:0}.metric strong{font-size:24px;display:block;font-weight:650}
+.call{border-left:3px solid #be7727;background:#fff7e8;padding:13px 16px;margin:16px 0;font-size:14px}.call.ok{background:#edf7f1;border-color:var(--green)}.call p{margin-top:5px}.call .mono{font-weight:bold}.links{display:flex;gap:14px;font-size:13px;flex-wrap:wrap;margin-top:8px}
+#table{margin-top:16px}table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px}th,td{vertical-align:top;padding:9px 10px;text-align:left;border-bottom:1px solid #e3e9e6;overflow-wrap:anywhere}thead th{background:#eef2ef}th:first-child{width:25%}tbody th{font-weight:500;color:var(--mute)}.bad td{background:#fff3dc;color:#663808}.bad th{font-weight:700;color:#874814}.same{color:var(--green);font-weight:bold}.separator td{padding-top:18px;color:var(--mute);font-size:13px;font-weight:650}.ask{background:var(--ink);color:white;padding:18px;border-radius:13px;margin-top:20px}.ask .eyebrow{color:var(--mint);margin-bottom:8px}.ask p{font-size:15px}#download{background:var(--mint);color:var(--ink);margin-top:14px;font-weight:650;border:0}#download:hover{background:white}
+details{border-top:1px solid var(--line);padding:15px 0}summary{font-weight:650;cursor:pointer}details p,details li{margin:8px 0;max-width:940px}footer{font-size:13px;color:var(--mute);padding:0 0 30px;overflow-wrap:anywhere}footer p{margin-top:10px}
+@media(max-width:800px){.hero,.stories{grid-template-columns:1fr}.hero{gap:25px}.grid{grid-template-columns:repeat(3,1fr)}.metric{border:0}.metric:last-child{grid-column:span 2}.search{grid-template-columns:1fr}header{padding:15px 0}.stories{gap:9px}.story{padding:16px}nav{font-size:13px}#detail,.search{padding:14px}td,th{font-size:13px;padding:8px 5px}.pills button{font-size:12px;padding:8px}.metric{padding:9px}.metric span{font-size:12px}}
+@media(max-width:460px){.hero p{font-size:14px}nav .mono{display:none}.line{font-size:13px}.parallel{gap:9px}.parallel .line{gap:4px}body{font-size:14px}select,input{font-size:16px}.logo{grid-template-columns:repeat(2,9px)}.logo i{height:9px}}
+@media print{#download,.pills,.search,nav{display:none}body{print-color-adjust:exact}.hero{grid-template-columns:1fr 1fr}.box{overflow:visible}tr,.ask,.call{break-inside:avoid}}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,monospace}.license{font-size:14px}
+</style></head>
+<body>
+<header><div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Cohort Lens</div>
+<nav><span class="mono">28 DEC 2026 · RESEARCH 01</span><a href="#explore">Check a system</a><a href="#method">Method</a></nav></header>
+<main>
+<noscript>Enable JavaScript to explore this local report. It works offline.</noscript>
+<div class="hero"><div>
+<div class="eyebrow">GPT-OSS-120B &nbsp; / &nbsp; Server &nbsp; / &nbsp; Tokens/s</div>
+<h1 id="headline"></h1><p id="lead"></p>
+<div class="scope">MLPerf® Inference v6.1 Closed Datacenter GPT-OSS-120B Server benchmark · Available · measured runs only<br>Independent metadata analysis · unverified</div></div>
+<div class="bars" id="bars"></div></div>
+<section><div class="spread"><h2>Two questions before a pilot</h2><span id="scope" class="small"></span></div><div class="stories" id="stories"></div></section>
+<section id="explore"><h2>Check a configuration</h2>
+<p class="intro">Choose a platform or search by accelerator, CPU or submitter. The filters show record counts.</p>
+<div class="pills" id="filters"></div>
+<div class="box"><div class="search">
+<label>Search<input id="find" placeholder="Try GB300 or Oracle" type="search"></label>
+<label>Target platform <span id="n"></span><select id="target"></select></label>
+</div><div id="detail" aria-live="polite"></div></div></section>
+<section id="method">
+<details open><summary>How to read the matches</summary>
+<p>Each count covers platforms with at least one matching record from a different submitter. One submitter can list several systems. Distinct labels do not establish independent testing. We count each unordered pair once.</p>
+<p>Start with the accelerator label. Next require the same node count, devices per node and total devices. Check the CPU profile (model, processors per node and reported core count) and software stack (full framework field, OS and weight type) in parallel. A joint match requires both on a single peer. Matching ignores case and repeated whitespace. Versions and units are kept as declared.</p>
+<p id="sensitivity"></p>
+<p>Identical fields cannot establish runtime equivalence. Framework descriptions may include packages for other workloads. Version formatting can hide matches. Check the engine, container, request path, generation settings, topology, power limits and cooling. Participation is voluntary. The counts describe this snapshot only.</p></details>
+<details><summary id="exclusions"></summary><p id="scopeText"></p><ul id="holds"></ul></details>
+<details><summary>Sources and limitations</summary>
+<p>Source links open online in a new tab. The archived summaries do not supply public result IDs. Links identify system files and run directories. This report displays no benchmark scores or performance derivatives. It helps frame vendor questions. It cannot establish chip speed, energy use, price or the causal effect of tuning.</p>
+<div class="links"><a id="csv">CSV summary ↗</a><a href="https://github.com/mlcommons/inference_policies/blob/d3eba2f21026d868ad65cdcad2bb81e4a17ce3d3/inference_rules.adoc#L271">Accuracy rule ↗</a><a href="https://mlcommons.org/results-change-log/">Change log ↗</a></div></details>
+<details class="license"><summary>Licenses and third-party notices</summary>
+<p>The MIT license covers the original Cohort Lens software and documentation. Third-party data and trademarks are excluded. Selected categorical metadata from <a href="https://github.com/mlcommons/inference_results_v6.1/tree/6623c6c8bac460c46a8768ac261bc0889c9c7f13">MLCommons and participating submitters</a> was filtered, joined, normalized and reformatted. Long declarations are represented by short fingerprints. The source repository uses the Apache License, Version 2.0. Retain this attribution and the source license when sharing the report. No trademark rights are granted.</p>
+<pre>__MIT__</pre><pre>__APACHE__</pre></details>
+</section></main>
+<footer><b>Independent research prototype · unverified</b>
+<p>Source metadata from MLCommons, MLPerf® Inference v6.1 Closed Datacenter GPT-OSS-120B Server benchmark, retrieved 28 December 2026 UTC. Revision <code id="revision"></code>. Counts describe field matches across submitter labels. Result not verified by MLCommons Association. Cohort Lens is independent of MLCommons and has no endorsement from it. ChatGPT/Codex assisted with development and validation.</p>
+<p>The MLPerf name and logo are registered and unregistered trademarks of MLCommons Association in the United States and other countries. All rights reserved. Unauthorized use strictly prohibited. See www.mlcommons.org for more information.</p></footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),d=JSON.parse($('data').textContent),R=d.records,c=d.coverage;
+const escapeText=v=>String(v??'Not reported').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const e=escapeText;
+const chip='accelerator_model_name',cpu='host_processor_model_name';
+const L={accelerator_model_name:'Accelerator',number_of_nodes:'Nodes',accelerators_per_node:'Per node',total_accelerators:'Total devices',host_processor_model_name:'CPU',host_processors_per_node:'CPUs per node',host_processor_core_count:'Reported cores',framework:'Framework',operating_system:'OS',weight_data_types:'Weight type',host_memory_capacity:'Host memory',accelerator_memory_capacity:'Device memory',accelerator_interconnect:'Interconnect'};
+const stages={label:'Accelerator',shape:'Layout',host:'Layout + CPU',stack:'Layout + stack',joint:'All core fields'};
+const labels={all:'All',matched:'Joint match',split:'Split matches',gap:'Field gaps',size:'Different scale',alone:'No peer'};
+const title=r=>r.org+' · '+r.platform;
+const row=(label,val)=>'<div><div class="line"><span>'+label+'</span><b>'+val+' / '+d.total+'</b></div><div class="rail"><i style="width:'+100*val/d.total+'%"></i></div></div>';
+$('headline').innerHTML='<strong>'+c.joint+' of '+d.total+'</strong> systems have a peer on all core fields';
+$('lead').textContent='For '+c.label+' systems, another submitter lists the same accelerator. Matching the layout, CPU and stack leaves '+d.pairs+' pairs. Choose a system below to draft a vendor request.';
+$('scope').textContent=d.selected+' in scope · '+d.held.length+' held for review · '+d.orgs+' submitters included';
+$('bars').innerHTML='<small>Systems with at least one match from another submitter</small>'+row('Same accelerator model',c.label)+row('Same model and node layout',c.shape)+'<div class="parallel">'+row('Layout + CPU',c.host)+row('Layout + stack',c.stack)+'</div>'+row('Layout, CPU and stack together',c.joint)+'<small>The amber bars test the same group in parallel. A system can appear in both.</small>';
+$('sensitivity').textContent='Requiring matching host memory, device memory and interconnect descriptions retains '+c.extra+' of '+c.joint+' records. Missing values do not qualify. These extra fields are outside the core match.';
+$('exclusions').textContent='Scope and records held for review ('+d.held.length+')';
+$('scopeText').textContent='Of '+d.inventory+' rows in the summary, '+d.selected+' meet the scope above. The audit checks both model fields, units, division, availability, error flags and inferred status. GPT-OSS-120B has a single accuracy target here. Records with ambiguous metadata are held for review.';
+const link=(url,t)=>'<a rel="noreferrer noopener" target="_blank" href="'+e(url)+'">'+e(t)+' ↗</a>';
+$('holds').innerHTML=d.held.map(a=>'<li>'+link(a.source,a.org+' · '+a.platform)+' — '+(a.reason==='mixed accelerators'?'mixed accelerator models':a.reason==='CSV / system JSON: operating_system'?'the OS differs between the summary and the system file':e(a.reason))+'</li>').join('');
+$('revision').textContent=d.revision;$('csv').href=d.summary;
+const initial=Math.max(0,R.findIndex(a=>a.state==='split'));
+let state='all',active=initial;
+const options=(indices,name)=>indices.map(i=>'<option value="'+i+'">'+e(name(R[i]))+'</option>').join('');
+function choose(i){
+ state='all';$('find').value='';active=i;refresh();
+ $('explore').scrollIntoView({block:'start'});
+}
+for(const [kind,q,explain] of [
+ ['split','Does one peer match both requirements?','The CPU and software can each have a match. For '+(d.states.split||0)+' systems, those matches come from different records and cannot be combined.'],
+ ['matched','What should you check after a match?',''+c.joint+' records have a peer on all core fields. Check the extra fields and ask for the actual runtime settings.']]){
+ const i=R.findIndex(r=>r.state===kind); if(i<0)continue;
+ const b=document.createElement('button');b.className='story';
+ b.innerHTML='<h3>'+q+'</h3><p>'+explain+'</p><span>Inspect '+e(R[i].org)+' · '+e(R[i].fields[chip].replace(R[i].org+' ',''))+' →</span>';
+ b.onclick=()=>choose(i);$('stories').append(b);
+}
+function refresh(){
+ $('filters').replaceChildren();
+ for(const [key,label] of Object.entries(labels)){
+  const b=document.createElement('button');b.textContent=label+' · '+(key==='all'?d.total:d.states[key]||0);
+  b.setAttribute('aria-pressed',state===key);b.onclick=()=>{state=key;$('find').value='';refresh()};$('filters').append(b);
+ }
+ const q=$('find').value.toLowerCase().trim();
+ const hits=R.map((_,i)=>i).filter(i=>(state==='all'||R[i].state===state)&&[title(R[i]),R[i].fields[cpu],R[i].fields[chip]].join(' ').toLowerCase().includes(q));
+ $('target').innerHTML=options(hits,title);$('n').textContent='· '+hits.length;
+ if(!hits.length){$('detail').textContent='No results. Refine the search or select All.';return}
+ if(!hits.includes(active))active=hits[0];$('target').value=active;draw();
+}
+const source=r=>link(r.source,'System · '+r.org)+link(r.source.split('/systems/')[0].replace('/blob/','/tree/')+'/results/'+r.platform+'/gpt-oss-120b/Server','Run folder · '+r.org);
+function draw(){
+ const a=R[active],s=a.support,f=a.fields,ok=s.joint>0;
+ const detail=$('detail');
+ const facts='<div class="grid">'+Object.entries(stages).map(([k,t])=>'<div class="metric"><span>'+t+'</span><strong>'+s[k]+'</strong></div>').join('')+'</div>';
+ const w=a.witnesses.slice();
+ function priority(x){return x.kind==='joint'?0:x.kind==='shape'?3:a.nearest.some(keys=>keys.join()===x.diff.join())?1:2}
+ w.sort((x,y)=>priority(x)-priority(y)||x.diff.length-y.diff.length||x.index-y.index);
+ const note={matched:'A peer matches all core fields. Verify the extra fields and runtime settings separately.',split:'The CPU and stack match separately. No single record from another submitter matches both.',gap:'No record with this layout matches the CPU and the stack together.',size:'Other submitters report this accelerator only at a different scale. Device counts alone cannot predict performance.',alone:'No other submitter in scope uses this accelerator label.'};
+ const frontier=a.nearest.map(arr=>arr.map(k=>L[k]).join(' + ')).join(' or ');
+ const evidence=a.state==='split'?['CPU','Stack'].map((t,i)=>{
+   const keys=i?['framework','operating_system','weight_data_types']:[cpu,'host_processors_per_node','host_processor_core_count'];
+   const hit=w.find(p=>p.kind==='recipe'&&!keys.some(k=>p.diff.includes(k)));
+   return '<button data-index="'+hit.index+'">'+t+' · '+e(R[hit.index].org)+' →</button>';
+ }).join(''):'';
+ detail.innerHTML='<div class="spread"><h3>'+e(a.org)+' · '+e(f[chip].replace(a.org+' ',''))+'</h3><span class="tag '+(ok?'ok':'')+'">'+labels[a.state]+'</span></div>'+
+ '<div class="sub">'+e(a.platform)+' · '+e(f.number_of_nodes)+' × '+e(f.accelerators_per_node)+' · '+e(f[cpu])+'</div><div class="small">Distinct other submitters with at least one matching record at each stage</div>'+facts+
+ '<div class="call '+(ok?'ok':'')+'"><b>'+note[a.state]+'</b>'+(frontier?'<p>Minimal sets of differences at this scale include '+e(frontier)+'. Each set describes an actual candidate. No candidate has only a strict subset of those differences.</p>':'')+(evidence?'<div class="links">'+evidence+'</div>':'')+'</div>'+
+ (w.length?'<label>Compare with another record ('+w.length+')<select id="peer">'+w.map(p=>'<option value="'+p.index+'">'+e(title(R[p.index]))+' · '+(p.kind==='joint'?'joint match':p.kind==='shape'?'different scale':p.diff.map(k=>L[k]).join(', '))+'</option>').join('')+'</select></label>':'')+
+ '<div id="table"></div><div class="ask"><div class="eyebrow">Ask the vendor</div><p id="ask"></p><button id="download">Save request · TXT ↓</button></div>';
+ function compare(){
+  const p=w.find(v=>v.index===Number($('peer')?.value)),b=p?R[p.index]:null,other=b?.fields;
+  let html='<div class="links">'+source(a)+(b?source(b):'')+'</div>';
+  const shape=p?.kind==='shape';
+  const keys=Object.keys(L).slice(0,shape?4:undefined);
+  html+='<table><thead><tr><th>Field</th><th>'+e(a.org)+'</th>'+(b?'<th>'+e(b.org)+'</th>':'')+'</tr></thead><tbody>';
+  for(const k of keys){
+   if(k==='host_memory_capacity')html+='<tr class="separator"><td colspan="'+(b?3:2)+'">Additional fields outside the core match</td></tr>';
+   const clean=v=>String(v).toLowerCase().trim().replace(/\s+/g,' ');
+   const mismatch=b&&(p.diff.includes(k)||!f[k]||!other[k]||clean(f[k])!==clean(other[k]));
+   html+='<tr class="'+(mismatch?'bad':'')+'"><th>'+L[k]+'</th><td>'+e(f[k])+'</td>'+(b?'<td>'+(mismatch?(!f[k]||!other[k]?'? ':'≠ ')+e(other[k]):'<span class="same">✓</span> '+e(other[k]))+'</td>':'')+'</tr>';
+  }
+  html+='</tbody></table><div class="sub">'+(shape?'Comparison stopped at the node layout.':'№ marks a short fingerprint of a normalized field. Matching uses the full string. Missing values do not count as matches. Open the system files for details.')+'</div>';
+  const tagOnly=b&&[a,b].every(x=>x.platform==='B300-SXM-270GBx8_TRT')&&[a.org,b.org].sort().join()==='NVIDIA,Oracle';
+  if(tagOnly){
+   html+='<div class="call">The framework strings differ only in the q3vl tag suffix (v6.1 versus v6.0). It may refer to a different workload. This does not establish that the GPT-OSS engines differed.</div>';
+  }
+  $('table').innerHTML=html;
+  const gap=p?.kind==='recipe'?' Please clarify which of these differences mattered for this run ('+p.diff.map(k=>L[k]).join(', ')+').':'';
+  $('ask').textContent='Can you confirm a GPT-OSS-120B Server run on '+f.number_of_nodes+' × '+f.accelerators_per_node+' '+f[chip]+' with '+f[cpu]+'? Please provide the engine version, container image, request path and a measurement under our workload.'+gap+(tagOnly?' Which package ran GPT-OSS, and did the q3vl component participate?':'');
+  $('download').onclick=()=>{
+    const lines=['Cohort Lens · Pre-pilot vendor request','', $('ask').textContent,'',
+      'Target platform — '+title(a),f[chip]+' · '+f.number_of_nodes+' × '+f.accelerators_per_node,
+      'CPU — '+f.host_processor_model_name+' · '+f.host_processors_per_node+' per node · reported cores '+f.host_processor_core_count,
+      'OS — '+f.operating_system,'Weight type — '+f.weight_data_types, a.source,'',note[a.state],
+      'Other submitters with the same node layout — '+s.shape,
+      'Of those, CPU matches — '+s.host+', stack matches — '+s.stack+', joint matches — '+s.joint+'.'];
+    if(b){
+      lines.push('','Selected peer — '+title(b),b.source);
+      if(p.kind==='shape')lines.push('Different node layout. Comparison stops here.');
+      if(p.kind==='recipe')lines.push('Fields to verify — '+p.diff.map(k=>L[k]).join(', ')+'.');
+      if(p.kind==='joint')lines.push('The core fields match. Please confirm the runtime configuration.');
+    }
+    lines.push('', 'MLPerf® Inference v6.1 Closed Datacenter GPT-OSS-120B Server benchmark · Available · 28 December 2026',
+      d.summary,'Independent coverage counts from MLCommons submission metadata, unverified. Result not verified by MLCommons Association.',
+      'Selected fields filtered and reformatted from the Apache-2.0 source at the URL above. See https://www.apache.org/licenses/LICENSE-2.0',
+      document.querySelector('footer p:last-child').textContent);
+    const url=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/plain;charset=utf-8'}));
+    const aFile=document.createElement('a');
+    aFile.href=url;aFile.download='pilot-'+a.org+'-'+active+'.txt';aFile.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+ }
+ if(w.length){
+  $('peer').onchange=compare;
+  if(a.state==='split')$('peer').value=detail.querySelector('[data-index]').dataset.index;
+ }
+ for(const button of detail.querySelectorAll('[data-index]'))button.onclick=()=>{$('peer').value=button.dataset.index;compare()};
+ compare();
+}
+$('target').onchange=()=>{active=Number($('target').value);draw()};
+$('find').oninput=refresh;
+for(const a of document.querySelectorAll('a'))if(a.href.startsWith('https://')){a.target='_blank';a.rel='noreferrer noopener'}
+refresh();
+</script></body></html>
